@@ -16,8 +16,10 @@
 1. Setup StoreDevtoolsModule in app module
 
 ```typescript
-//app.module.ts
-import {StoreModule} from '@ngrx/store';
+// app/app.module.ts
+
+...
+import {StoreDevtoolsModule} from '@ngrx/store-devtools';
 
 export interface IDB {}
 ...
@@ -30,7 +32,6 @@ const reducer = {}
     StoreDevtoolsModule.instrument({
           maxAge: 10 //  Buffers the last 10 states
     })
-    ...
   ]
 })
 export class AppModule {
