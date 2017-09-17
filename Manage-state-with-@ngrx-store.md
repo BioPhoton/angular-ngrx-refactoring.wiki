@@ -17,6 +17,8 @@
 
 ***
 
+## Implement the store
+
 1. Setup StoreModule and IDB (interface for the app state) in app module
 
 ```typescript
