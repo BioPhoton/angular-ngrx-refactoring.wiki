@@ -13,27 +13,29 @@
 
 **Preconditions:**  
 - Install the `@ngrx/store` over npm and persist it to the package.json file.  
-  `npm install --save @ngrx/store`
+  `npm install --save @ngrx/store` 
 
 ***
 
 ## Implement the store
 
-1. Setup StoreModule and IDB (interface for the app state) in app module
+1. Setup StoreModule and IDB (interface for the app state) in `app.module.ts`.  
+   Add imports, setup interface and constants and import in into the `AppModule`
 
 ```typescript
 //app.module.ts
+
 import {StoreModule} from '@ngrx/store';
 
 export interface IDB {}
-...
+
 const reducer = {}
 
 @NgModule({
   ...
   imports: [
     ...
-    StoreModule.forRoot(reducer),
+    StoreModule.forRoot(reducer)
   ]
 })
 export class AppModule {
@@ -41,29 +43,44 @@ export class AppModule {
 }
 ```
 
-2. setup actions that can change the stores state. Create file flight.actions.ts
+2. Setup actions to change the stores state.  
+   In your `src/app` folder create a new folder called `ngrx`. In there create a new file `flight.actions.ts`.
+   
+   Actions are simple json objects containing at least a `type` property and often a `payload` property:
+   ```typescript
+   const action = { type: 'someString', payload: { someProp: 'someString', OtherProp: 12} }
+   ```
+   In This example we use a class for each action to make typing and creation of actions easier.
+   
+   Copy following code into `flight.actions.ts`
 
 ```typescript
+// flight.actions.ts
+
 import {Action} from '@ngrx/store';
 import {Flight} from '../core/api/models/flight';
 
-// flight.actions.ts
 export const FIND_FLIGHTS_SUCCESS = '[Flight] Find Success'
+
 export class FindSuccessAction implements Action {
   type = FIND_FLIGHTS_SUCCESS;
 
   constructor(public payload: Flight[]) {
   }
 }
+
 export type Actions = FindSuccessAction
 ```
 
-3. setup reducer that react to the actions and change the state
+3. Setup reducer that react to the actions and change the state
+   In the `ngrx` folder create a new file `flight.reducer.ts`.  
+   Create and interface, the initial state object and the reducer for our state branch flight.
 
 ```typescript
 // flight.reducer.ts
+
 import {Flight} from '../core/api/models/flight';
-import * as flight from './flight.action';
+import * as flight from './flight.actions';
 
 // the interface for FlightState
 export interface IFlightState {
@@ -71,12 +88,12 @@ export interface IFlightState {
 }
 
 // initial state
-export const initialFlightPage: IFlightState = {
+export const initialFlightBranch: IFlightState = {
   flights: []
 }
 
 // reducers are our DB tables
-export function flightReducer(state = initialFlightPage, action: flight.Actions): any {
+export function flightReducer(state = initialFlightBranch, action: flight.Actions): any {
   switch (action.type) {
     case flight.FIND_FLIGHTS_SUCCESS:
       return {
@@ -89,20 +106,22 @@ export function flightReducer(state = initialFlightPage, action: flight.Actions)
 }
 ```
 
-4. register the reducer
+4. Register the reducer in `app.module.ts`
 
 ```typescript
 // app.module.ts
+
+...
 import {flightReducer, IFlightState} from './ngrx/flight.reducer';
 
-// add state
 export interface IDB {
-  flightPage: IFlightState
+  // add state
+  flightBranch: IFlightState
 }
 
-// apply the flightReducer to the state slice flightPage 
 const reducer = {
-  flightPage: flightReducer
+  // apply the flightReducer to the state slice flightBranch
+  flightBranch: flightReducer
 }
 
 @NgModule({
