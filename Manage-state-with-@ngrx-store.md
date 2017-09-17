@@ -273,11 +273,9 @@ export class FindFailAction implements Action {
   }
 }
 
-export type Actions =
-  FindSuccessAction |
-  // extend 'Actions' type with new actions
-  FindAction |
-  FindFailAction
+export type Actions = FindSuccessAction 
+                      // extend 'Actions' type with new actions
+                      | FindAction | FindFailAction
 
 ```
 
@@ -361,6 +359,8 @@ export const getFindPending = createSelector(
 3.1. Replace isFindPending observable with new state selection
 
 ```typescript
+// app/pages/flight/services/flight.service.ts
+
 ...
 
  constructor(...) {
@@ -399,3 +399,4 @@ export const getFindPending = createSelector(
 }
 
 ```
+
