@@ -65,6 +65,13 @@ constructor(
     // trigger navigation
     this.router.navigate(['./', {from: data.from, to: data.to}])
   }
+
+  ...
+
+  refreshFlights() {
+    // this.fs.find(null, null)
+    this.router.navigate(['./', {from: null, to: null}])
+  }
 ```
 
 1.3 Sync the form search params with the url state
@@ -162,7 +169,7 @@ export class FlightEffects {
 }
 ```
 
-2.3. Remove manual call to find flights
+2.3. Remove manual calls to find flights
 
 ```typescript
 // app/pages/flight/components/search/search.component.ts 
