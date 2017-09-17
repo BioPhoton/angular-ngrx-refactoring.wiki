@@ -23,8 +23,9 @@
    Add imports, setup interface and constants and import in into the `AppModule`
 
 ```typescript
-//app.module.ts
+// app/app.module.ts
 
+...
 import {StoreModule} from '@ngrx/store';
 
 export interface IDB {}
@@ -55,7 +56,7 @@ export class AppModule {
    Copy following code into `flight.actions.ts`
 
 ```typescript
-// flight.actions.ts
+// app/ngrx/flight.actions.ts
 
 import {Action} from '@ngrx/store';
 import {Flight} from '../core/api/models/flight';
@@ -72,12 +73,12 @@ export class FindSuccessAction implements Action {
 export type Actions = FindSuccessAction
 ```
 
-3. Setup reducer that react to the actions and change the state
+3. Setup a reducer that react to the actions and change the state
    In the `ngrx` folder create a new file `flight.reducer.ts`.  
    Create and interface, the initial state object and the reducer for our state branch flight.
 
 ```typescript
-// flight.reducer.ts
+// app/ngrx/flight.reducer.ts
 
 import {Flight} from '../core/api/models/flight';
 import * as flight from './flight.actions';
@@ -109,7 +110,7 @@ export function flightReducer(state = initialFlightBranch, action: flight.Action
 4. Register the reducer in `app.module.ts`
 
 ```typescript
-// app.module.ts
+// app/app.module.ts
 
 ...
 import {flightReducer, IFlightState} from './ngrx/flight.reducer';
@@ -136,15 +137,16 @@ export class AppModule {
 }
 ```
 
-5. Subscribe dispatch action if flights are searched and subscribe to state changes
+5. Dispatch action if flights are searched and subscribe to state changes
 
 ```typescript
-// flight.service.ts
+// app/pages/flight/services/flight.service.ts
+
+...
 import {Store} from '@ngrx/store';
 import {IDB} from '../../../app.module';
-import {IFlightState} from '../../../ngrx/flight.reducer';
-import * as flight from '../../../ngrx/flight.action';
-
+import * as flight from '../../../ngrx/flight.actions';
+import * as fromFlight from '../../../ngrx/flight.reducer';
 // inject sore and connect state to view
 ...
 constructor(
@@ -154,7 +156,7 @@ constructor(
   ) {
     // this.flights$ = this._flights$.asObservable()
     // connect store to view
-    this.flights$ = this.store.select<IFlightState>(state => state.flightPage).select<Flight[]>(state => state.flights)
+    this.flights$ = this.store.select<fromFlight.IFlightState>(state => state.flightBranch).select<Flight[]>(state => state.flights)
   }
 ...
 find(from?: string, to?: string) {
@@ -172,19 +174,47 @@ find(from?: string, to?: string) {
 }
 ```
 
-6. Refactor the store select operations into "db querys" 
-
-6.1 Create Selectors
+5.1 Remove unused properties and methods
 
 ```typescript
-// flight.reducer.ts
+// app/pages/flight/services/flight.service.ts
+
+export class FlightService {
+  // remove _flights$
+  // private _flights$: BehaviorSubject<Flight[]> = new BehaviorSubject([])
+  readonly flights$: Observable<Flight[]>
+
+...
+
+  // remove setFlights method   
+  // private setFlights(flights: Flight[]) {
+  //   this._flights$.next(flights);
+  // }
+
+  find(from?: string, to?: string) {
+...
+```
+
+Now you should be able to run the project. Test it!
+
+## Bonus Exercise: Refactor the store select operations into a selector function.
+   This are our "db querys". 
+
+1 Create Selectors
+
+```typescript
+// app/ngrx/flight.reducer.ts
+
+...
+import {createSelector} from '@ngrx/store';
+import {IDB} from '../app.module';
 
 ... 
 
 // Selectors are our queries
 
 function getFlightState(db: IDB): IFlightState {
-    return db.flightPage
+    return db.flightBranch
 }
 
 export const getFlights = createSelector(
@@ -194,10 +224,10 @@ export const getFlights = createSelector(
 
 ```
 
-6.2. Use replace selector operations with selector function
+2. Use replace selector operations with selector function
 
 ```typescript
-// flight.service.ts
+// app/pages/flight/services/flight.service.ts
 
 // import {IFlightState} from '../../../ngrx/flight.reducer';
 import * as fromFlight from '../../../ngrx/flight.reducer'
@@ -220,7 +250,7 @@ export class FlightService {
 1. Create a action for find flights and find flights failed
 
 ```typescript
-// flight.action.ts
+// app/ngrx/flight.action.ts
 ...
 // add constants for action types
 export const FIND_FLIGHTS = '[Flight] Find'
@@ -251,13 +281,13 @@ export type Actions =
 
 ```
 
-
 2. Add the flight reducers and selectors
 
 2.1. Add extend IFlightState and initial state with findPending property
 
 ```typescript
-// flight.reducer.ts
+// app/ngrx/flight.reducer.ts
+
 export interface IFlightState {
   flights?: Flight[]
   // add property
