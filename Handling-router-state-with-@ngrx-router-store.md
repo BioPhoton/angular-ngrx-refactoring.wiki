@@ -7,6 +7,11 @@ Before we will use the ngrx/router-store we try to implement the a custom way of
 
 ***
 
+**Preconditions:**  
+- Install the `@ngrx/router-store` over npm and persist it to the package.json file.  
+  `npm install --save @ngrx/router-store`
+
+***
 1. Custom implementation of url state
 
 1.1 Subscribe to url changes
