@@ -17,7 +17,13 @@ Before we will use the ngrx/router-store we try to implement the a custom way of
 1.1 Subscribe to url changes
 
 ```typescript
-// search.component.ts
+// app/pages/flight/components/search/search.component.ts
+
+...
+// add import
+import {ActivatedRoute} from '@angular/router';
+
+...
 constructor(
     ...  
     // inject activated route
@@ -25,7 +31,7 @@ constructor(
   ) {
 
     ...
-
+    // add subscription
     this.route.params.subscribe(
       (data: { from: string, to: string }) => {
         // find flights triggered by on ulr param change
@@ -37,6 +43,11 @@ constructor(
 
 1.2 Trigger url change instead of flight search
 ```typescript
+...
+import { ActivatedRoute, 
+// add import
+Router } from '@angular/router';
+
 // search.component.ts
 constructor(
     ...  
@@ -59,6 +70,9 @@ constructor(
 1.3 Sync the form search params with the url state
 
 ```typescript 
+// app/pages/flight/components/search.component.ts
+
+...
  constructor(
     private route: ActivatedRoute,
     private router: Router,
@@ -78,23 +92,26 @@ constructor(
 
 ```
 
-2. ngrx/router-store implementation of url params
-
+2. ngrx/router-store implementation to sync with url params
+Now we will use the router-store to sync with url changes
 
 2.1. connect router-store to routing actions
 ```typescript
+// app/app.module.ts
+
+...
 import * as fromRouter from '@ngrx/router-store';
 
 export interface IDB {
   ...
   // extend state
-  routerReducer: fromRouter.RouterReducerState<any>
+  routerBranch: fromRouter.RouterReducerState<any>
 }
 
 const reducer = {
   ..., 
   // implement reducer
-  routerReducer: fromRouter.routerReducer
+  routerBranch: fromRouter.routerReducer
 }
 
 @NgModule({
@@ -110,14 +127,15 @@ export class AppModule {
 }
 ```
 
-2.2. listen to router actions and trigger find flights action
+2.2. Listen to router actions and trigger find flights action
 
 The router-store module, more accurate the router, 
 will dispatch a `ROUTER_NAVIGATION` action. 
 We can listen to it in any ´@Effect´.
 
 ```typescript
-flight.effect.ts
+// app/ngrx/flight.effects.ts
+
 ... 
 
 @Injectable()
@@ -144,10 +162,11 @@ export class FlightEffects {
 }
 ```
 
-2.3. Remove manual call of find flights
+2.3. Remove manual call to find flights
 
 ```typescript
-// search.compoent.ts 
+// app/pages/flight/components/search/search.component.ts 
+
 ...
   constructor(...) {
     ...
@@ -164,12 +183,15 @@ export class FlightEffects {
 ...
 ``` 
 
+Now you implemented ngrx-router-store to keep track of url state. Test your app!
+
 ## Bonus Exercise: Implement a custom router state serializer
 
-1. create the file `router-state.serializer.ts` and copy this code into it:
+1. Create the file `router-state.serializer.ts` and copy this code into it:
 
 ```typescript
-//router-state.serializer.ts
+//app/ngrx/router-state.serializer.ts
+
 import {RouterStateSerializer} from '@ngrx/router-store';
 import {Params, RouterStateSnapshot} from '@angular/router';
 
@@ -178,9 +200,9 @@ export interface IRouterStateUrl {
   params: any;
 }
 
-export class CustomSerializer implements RouterStateSerializer<RouterStateUrl> {
+export class CustomSerializer implements RouterStateSerializer<IRouterStateUrl> {
 
-  serialize(routerState: RouterStateSnapshot): RouterStateUrl {
+  serialize(routerState: RouterStateSnapshot): IRouterStateUrl {
     const { url } = routerState;
     const params = routerState.root.firstChild.params;
 
@@ -196,7 +218,7 @@ export class CustomSerializer implements RouterStateSerializer<RouterStateUrl> {
 2. Adopt `IDB` interface with new `IRouterStateUrl`
 
 ```typescript
-// app.module.ts
+// app/app.module.ts
 
 ...
 import {CustomSerializer, IRouterStateUrl} from './ngrx/router-state.serializer';
@@ -213,7 +235,13 @@ export interface IDB {
 3. Override provider for `RouterStateSerializer` with the `CustomSerializer`
 
 ```typescript
-// app.module.ts
+// app/app.module.ts
+
+...
+import {CustomSerializer,
+        // add import 
+        IRouterStateUrl} from './ngrx/router-state.serializer';
+
 
 ...
 
@@ -243,4 +271,4 @@ export class AppModule {
       return Observable.of(new flight.FindAction(searchParams))
     });
 ```
-
+Congrats! You implemented a custom routerState serializer. Test it!
