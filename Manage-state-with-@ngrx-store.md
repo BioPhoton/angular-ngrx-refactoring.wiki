@@ -12,7 +12,7 @@
 ***
 
 **Preconditions:**  
-- Install the `@ngrx/store` over npm and persist it to the package.json file.
+- Install the `@ngrx/store` over npm and persist it to the package.json file.  
   `npm install --save @ngrx/store`
 
 ***
