@@ -3,10 +3,7 @@
 
 **Overview**  
 - Preconditions
-- Setup and Tooling
-  - Installing and Setup
-  - Enable @ngrx/store-devtools
+- Enable @ngrx/store-devtools
 - Manage state with @ngrx/store
 - Encapsulate side effects with @ngrx/effects
 - Handling router state with @ngrx/router-store
-- 
