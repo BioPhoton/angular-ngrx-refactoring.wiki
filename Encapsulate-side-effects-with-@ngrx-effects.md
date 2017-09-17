@@ -58,6 +58,7 @@ import {Actions, Effect} from '@ngrx/effects';
 import {Observable} from 'rxjs/Observable';
 import {Action} from '@ngrx/store';
 import * as flight from './flight.actions';
+import {FlightResource} from '../core/api/resources/flight.resource';
 
 @Injectable()
 export class FlightEffects {
@@ -144,3 +145,5 @@ const effects = [FlightEffects]
 ...
 
 ```
+
+Finished. You refactored you side effects into ngrx effects. Test your app!
