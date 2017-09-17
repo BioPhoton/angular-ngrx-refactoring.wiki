@@ -12,8 +12,7 @@
 - One last step to do is to install the @ngrx/dev-tools over npm and persist it to the package.json file.  
   `npm install --save @ngrx/store-devtools`
 
-![ngrx-devtools-plugin-remote-view](https://raw.githubusercontent.com/BioPhoton/angular-ngrx-refactoring/master/resources/chrome-ngrx-dev-tools-remote-dev-window.PNG
-)
+![ngrx-devtools-plugin-remote-view](https://github.com/BioPhoton/angular-ngrx-refactoring/blob/master/resources/chrome-ngrx-dev-tools-state-history.PNG)
 
 ***
 
