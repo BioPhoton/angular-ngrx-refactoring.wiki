@@ -245,6 +245,8 @@ export class FlightService {
  }
 ```
 
+
+
 ## Bonus Exercise: Implement findPending state to store
 
 1. Create a action for find flights and find flights failed
@@ -377,7 +379,7 @@ export const getFindPending = createSelector(
 3.1. Dispatch new actions and remove next of replaces Observable
 
 ```typescript
-// flight.service.ts
+// app/pages/flight/services/flight.service.ts
 ...
   find(from?: string, to?: string) {
     // this._isFindPending$.next(true)
@@ -400,3 +402,17 @@ export const getFindPending = createSelector(
 
 ```
 
+3.2 Remove unused properties
+
+```typescript
+app/pages/flight/services/flight.service.ts
+
+export class FlightService {
+
+  readonly flights$: Observable<Flight[]>
+  // remove it
+  // private _isFindPending$: BehaviorSubject<boolean> = new BehaviorSubject(false)
+  readonly isFindPending$: Observable<boolean>
+```
+
+Now you are done. Test your app!
