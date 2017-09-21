@@ -5,11 +5,11 @@
 
 **Overview**  
 
-0. [[Preconditions|Preconditions]]  
-1. [[Manage state with @ngrx/store|Manage-state-with-@ngrx/store]]  
-2. [[Enable @ngrx/store-devtools|Enable-@ngrx-store-devtools]]  
-3. [[Encapsulate-side-effects-with-@ngrx-effects]]  
-4. [[Handling-router-state-with-@ngrx-router-store]]  
+0. [[Preconditions|0.-Preconditions]]  
+1. [[Manage state with @ngrx/store|1.-Manage-state-with-@ngrx/store]]  
+2. [[Enable @ngrx/store-devtools|2.-Enable-@ngrx-store-devtools]]  
+3. [[Encapsulate-side-effects-with-@ngrx-effects|3.-Encapsulate-side-effects-with-@ngrx-effects]]  
+4. [[Handling-router-state-with-@ngrx-router-store|4.-Handling-router-state-with-@ngrx-router-store]]  
 
 ***
 
