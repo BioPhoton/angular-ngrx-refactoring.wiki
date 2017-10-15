@@ -10,6 +10,7 @@
 2. [[Enable @ngrx/store-devtools|2.-Enable-@ngrx-store-devtools]]  
 3. [[Encapsulate-side-effects-with-@ngrx-effects|3.-Encapsulate-side-effects-with-@ngrx-effects]]  
 4. [[Handling-router-state-with-@ngrx-router-store|4.-Handling-router-state-with-@ngrx-router-store]]  
+5. [[Using ngrx in feature modules|5.-Using-ngrx-in-feature-modules]]
 
 ***
 
